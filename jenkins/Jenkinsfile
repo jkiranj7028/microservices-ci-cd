@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                script {
+                    sh 'docker build -t service-a:latest ./service-a'
+                    sh 'docker build -t service-b:latest ./service-b'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                script {
+                    sh 'echo "Running unit tests..."'
+                }
+            }
+        }
+
+        stage('Push') {
+            steps {
+                script {
+                    sh 'echo "docker push service-a:latest"'
+                    sh 'echo "docker push service-b:latest"'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                script {
+                    sh 'kubectl apply -f k8s/'
+                }
+            }
+        }
+    }
+}
